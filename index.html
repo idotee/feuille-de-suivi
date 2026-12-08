@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ma feuille de suivi</title>
+<style>
+  :root { --bordeaux: #7A2E3A; --texte: #2b2b2b; --doux: #f7f1ee; --trait: #e6d9d4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fbf8f6; color: var(--texte); font: 17px/1.6 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  .page { max-width: 720px; margin: 0 auto; padding: 48px 28px 80px; background: #fff; min-height: 100vh; }
+  .bandeau { font-size: 13px; color: #8a7a76; text-align: center; margin-bottom: 28px; }
+  h1 { color: var(--bordeaux); font-size: 34px; line-height: 1.2; margin: 0 0 18px; }
+  .intro { background: var(--doux); border-left: 4px solid var(--bordeaux); padding: 16px 20px; border-radius: 6px; margin-bottom: 40px; }
+  .intro p { margin: 0 0 8px; } .intro p:last-child { margin: 0; }
+  section { margin-bottom: 44px; }
+  h2 { color: var(--bordeaux); font-size: 22px; margin: 0 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--trait); }
+  ol.points { padding-left: 22px; margin: 0; } ol.points li { margin-bottom: 10px; }
+  .phrase-cle { font-size: 24px; line-height: 1.35; font-weight: 700; color: var(--bordeaux); text-align: center; margin: 26px 0; padding: 22px 18px; border: 2px solid var(--bordeaux); border-radius: 10px; }
+  .question { font-weight: 600; margin: 18px 0 8px; }
+  ul.liste { margin: 0 0 8px; padding-left: 22px; } ul.liste li { margin-bottom: 4px; }
+  .reponse { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid var(--trait); border-radius: 6px; margin: 6px 0 14px; background: #fff; resize: vertical; }
+  input.autre { font: inherit; border: none; border-bottom: 1px solid #b9a9a4; width: 60%; padding: 2px 4px; background: transparent; }
+  .exemples { color: #7d706c; font-style: italic; margin: 0 0 6px; }
+  .cases label { display: block; margin: 4px 0; cursor: pointer; } .cases input[type=checkbox] { margin-right: 8px; accent-color: var(--bordeaux); }
+  .champ { margin: 14px 0 2px; font-weight: 600; } .champ input.autre { width: 55%; font-weight: normal; }
+  table.planning { width: 100%; border-collapse: collapse; margin-top: 6px; } .planning th { text-align: left; font-size: 15px; color: var(--bordeaux); border-bottom: 2px solid var(--trait); padding: 6px 8px; } .planning td { border-bottom: 1px solid var(--trait); height: 38px; padding: 6px 8px; } .planning td:first-child { width: 18%; }
+  .cle { margin: 16px 0 20px; } .cle strong { color: var(--bordeaux); }
+  .piege { margin: 4px 0; }
+  .bordeaux { color: var(--bordeaux); }
+  input.cell { width: 100%; font: inherit; border: none; background: transparent; padding: 4px 0; outline: none; } input.cell:focus { background: var(--doux); }
+  .exemple-bloc { background: var(--doux); border-radius: 8px; padding: 14px 18px; margin: 14px 0 20px; } .exemple-bloc p { margin: 4px 0; }
+  .rappel { margin: 18px 0 24px; }
+  .save { font-size: 14px; color: #8a7a76; margin: -28px 0 36px; }
+  .attente { color: #9a8f8b; font-style: italic; background: #fafafa; border: 1px dashed #d8cfcc; border-radius: 6px; padding: 14px 18px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="intro">
+    <p>Ici je retrouve les points clés de chaque étape et j'écris mes réponses aux exercices.</p>
+    <p><strong>Objectif :</strong> je comprends ma douleur, je refais confiance à mon corps, puis je reprends mes activités.</p>
+  </div>
+  <p class="save" id="saveInfo">Mes réponses s'enregistrent automatiquement sur cet appareil.</p>
+
+  <section>
+    <h2>Rappel sur la douleur</h2>
+    <ol class="points">
+      <li><strong>Ma douleur est une alarme.</strong> Mon cerveau la déclenche pour me protéger quand il pense qu'il y a danger.</li>
+      <li><strong>Ma douleur est réelle, même sans lésion.</strong> Je peux avoir mal même si mes examens sont normaux.</li>
+      <li><strong>Avoir très mal ne veut pas dire être très abîmé(e).</strong></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2 id="strategies">Mes stratégies face à la douleur</h2>
+    <p class="question">Quelles stratégies actives je mets en place ?</p>
+    <p class="exemples">(par exemple : chercher à mieux comprendre ma douleur, d'où elle vient, explorer différentes façons de bouger et de faire les choses, explorer les limites de ma douleur, …)</p>
+    <textarea class="reponse" rows="3"></textarea>
+    <p class="question">Quand j'ai mal, je me demande ce qui a pu déclencher ma douleur :</p>
+    <p class="exemples">(par exemple : une fatigue, un stress, une mauvaise nuit, un geste inhabituel, …)</p>
+    <textarea class="reponse" rows="3"></textarea>
+  </section>
+
+  <section>
+    <h2 id="peur">Bouger malgré la peur</h2>
+    <p class="question">Je repère ce qui me fait peur :</p>
+    <div class="cases">
+      <label><input type="checkbox"> La douleur</label>
+      <label><input type="checkbox"> La gravité de l'origine de la douleur</label>
+      <label><input type="checkbox"> Ne pas savoir</label>
+      <label><input type="checkbox"> Ne pas être cru(e)</label>
+      <label><input type="checkbox"> Avoir besoin d'aide</label>
+      <label><input type="checkbox"> Certains mouvements, ou tous les mouvements</label>
+      <label><input type="checkbox"> Me blesser à nouveau, aggraver ma blessure</label>
+      <label><input type="checkbox"> Ralentir la guérison</label>
+      <label><input type="checkbox"> Ne pas pouvoir travailler, ne pas avoir de revenus</label>
+      <label><input type="checkbox"> Ne pas pouvoir m'occuper de mes enfants ou de mes parents</label>
+      <label><input type="checkbox"> Ne pas arriver à faire les tâches ménagères</label>
+      <label><input type="checkbox"> Ne pas faire de sport</label>
+      <label><input type="checkbox"> Vieillir</label>
+      <label><input type="checkbox"> Ce que les autres pensent</label>
+      <label><input type="checkbox"> Finir en fauteuil roulant</label>
+      <label><input type="checkbox"> La chirurgie</label>
+      <label><input type="checkbox"> Autre : <input class="autre" type="text"></label>
+    </div>
+
+    <p class="question">Face à ma douleur, est-ce que :</p>
+    <div class="cases">
+      <label><input type="checkbox"> j'évite : je préfère ne rien faire par peur d'avoir mal</label>
+      <label><input type="checkbox"> je force : je pense qu'en insistant, la douleur finira par passer</label>
+      <label><input type="checkbox"> j'arrive à rester entre les deux : je dose, sans éviter ni forcer</label>
+    </div>
+    <p class="cle"><strong>La bonne voie se trouve entre les deux :</strong> un dosage progressif, sans éviter ni forcer.</p>
+
+    <p class="question">Je dose et j'augmente progressivement :</p>
+    <p class="champ">Je choisis mon activité : <input class="autre" type="text"></p>
+    <p class="exemples">(par exemple : marcher, lire, jouer avec mes enfants, conduire, …)</p>
+    <p class="champ">Mon point de départ : <input class="autre" type="text"></p>
+    <p class="exemples">(par exemple : 3 minutes de marche à plat, …)</p>
+    <p class="champ">Ma progression :</p>
+    <table class="planning">
+      <thead><tr><th>Date</th><th>Ce que je fais</th><th>Comment ça s'est passé</th></tr></thead>
+      <tbody>
+        <tr><td><input class="cell" type="text"></td><td><input class="cell" type="text"></td><td><input class="cell" type="text"></td></tr>
+        <tr><td><input class="cell" type="text"></td><td><input class="cell" type="text"></td><td><input class="cell" type="text"></td></tr>
+        <tr><td><input class="cell" type="text"></td><td><input class="cell" type="text"></td><td><input class="cell" type="text"></td></tr>
+        <tr><td><input class="cell" type="text"></td><td><input class="cell" type="text"></td><td><input class="cell" type="text"></td></tr>
+        <tr><td><input class="cell" type="text"></td><td><input class="cell" type="text"></td><td><input class="cell" type="text"></td></tr>
+        <tr><td><input class="cell" type="text"></td><td><input class="cell" type="text"></td><td><input class="cell" type="text"></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2 id="corps-virtuel">J'entraîne mon corps virtuel</h2>
+    <p class="question">Pour travailler le mouvement qui me fait mal :</p>
+    <div class="cases">
+      <label><input type="checkbox"> J'imagine le mouvement, ou je regarde quelqu'un le faire</label>
+      <label><input type="checkbox"> Je change de position : debout, assis(e), allongé(e), dans l'eau, appuyé(e) contre un mur</label>
+      <label><input type="checkbox"> Je ferme les yeux, ou je me regarde dans un miroir</label>
+      <label><input type="checkbox"> Je change de lieu : maison, travail, piscine</label>
+      <label><input type="checkbox"> J'ajoute des distractions (par exemple, une musique que j'aime bien)</label>
+      <label><input type="checkbox"> J'intègre le mouvement au quotidien : mettre mes chaussures, ramasser un objet</label>
+      <label><input type="checkbox"> Je décompose le mouvement</label>
+    </div>
+    <p class="cle bordeaux"><strong>Plus je me sens en sécurité dans mon corps, plus je lui fais confiance.</strong></p>
+  </section>
+
+  <section>
+    <h2 id="gestes">Je reprends les gestes que j'évite</h2>
+    <p class="question">Les gestes que j'évite ou que je n'aime pas faire :</p>
+    <p class="exemples">(par exemple : me pencher pour ramasser un objet, porter mes courses, monter les escaliers, …)</p>
+    <textarea class="reponse" rows="3"></textarea>
+    <p class="cle bordeaux"><strong>Ce sont ces gestes-là que je travaille en priorité.</strong></p>
+
+    <ol class="points">
+      <li><strong>Je vais au bout de mon amplitude.</strong> Je fais le mouvement le plus loin possible, sans dépasser ma douleur habituelle.</li>
+      <li><strong>10 minutes par jour, 1 minute par exercice.</strong> Chaque minute : 50 secondes d'effort, 10 secondes de récupération. D'un bloc, en 2 fois 5 minutes ou en 5 fois 2 minutes, quand je veux dans ma journée : l'important, c'est de les faire.</li>
+      <li><strong>La bonne difficulté.</strong> Je dois réussir 6 à 12 répétitions bien faites en 50 secondes.</li>
+      <li><strong>Je m'arrête avant d'être épuisé(e).</strong> Je finis la séance en forme.</li>
+      <li><strong>Je surveille ma douleur.</strong> Elle reste à son niveau habituel, pendant le mouvement et le lendemain.</li>
+    </ol>
+    <div class="exemple-bloc">
+      <p><strong>Exemple 1 :</strong> j'ai mal au bas du dos quand je me penche en avant. Mes 10 minutes :</p>
+      <ul class="liste">
+        <li>Minute 1 : je me penche en avant, le plus bas possible</li>
+        <li>Minute 2 : un exercice de renforcement du dos</li>
+        <li>Minute 3 : un exercice de mobilité du dos</li>
+        <li>Minute 4 : un exercice de renforcement du dos</li>
+        <li>Minute 5 : un exercice de mobilité du dos</li>
+        <li>Minute 6 : je me penche en avant, le plus bas possible</li>
+        <li>Minute 7 : un exercice de renforcement du dos</li>
+        <li>Minute 8 : un exercice de mobilité du dos</li>
+        <li>Minute 9 : un exercice de renforcement du dos</li>
+        <li>Minute 10 : un exercice de mobilité du dos</li>
+      </ul>
+    </div>
+    <div class="exemple-bloc">
+      <p><strong>Exemple 2 :</strong> j'ai mal au bas du dos quand je me penche en avant, et j'ai du mal à lever le bras. Mes 10 minutes :</p>
+      <p>Les 5 premières minutes, pour mon dos :</p>
+      <ul class="liste">
+        <li>Minute 1 : je me penche en avant, le plus bas possible</li>
+        <li>Minute 2 : un exercice de renforcement du dos</li>
+        <li>Minute 3 : un exercice de mobilité du dos</li>
+        <li>Minute 4 : un exercice de renforcement du dos</li>
+        <li>Minute 5 : un exercice de mobilité du dos</li>
+      </ul>
+      <p>Les 5 minutes suivantes, pour mon épaule :</p>
+      <ul class="liste">
+        <li>Minute 6 : je lève le bras le plus haut possible</li>
+        <li>Minute 7 : un exercice de renforcement de l'épaule</li>
+        <li>Minute 8 : un exercice de mobilité de l'épaule</li>
+        <li>Minute 9 : un exercice de renforcement de l'épaule</li>
+        <li>Minute 10 : un exercice de mobilité de l'épaule</li>
+      </ul>
+    </div>
+
+    <p class="rappel">Pour construire mon planning d'exercices, je peux me faire aider par un kiné, un coach sportif ou un enseignant en APA (activité physique adaptée). Si je préfère le faire seul(e), je cherche des exercices pour ma douleur sur YouTube : il n'y a pas d'exercice parfait, l'important, c'est de bouger.</p>
+
+    <p class="question">Chaque semaine, je fais le point :</p>
+    <p class="champ">Comment je me sens après mes séances ?</p>
+    <textarea class="reponse" rows="2"></textarea>
+    <p class="champ">Qu'est-ce qui est devenu plus facile ?</p>
+    <textarea class="reponse" rows="2"></textarea>
+    <p class="champ">Est-ce que j'ai envie de bouger demain ?</p>
+    <textarea class="reponse" rows="2"></textarea>
+    <p class="champ">Y a-t-il une douleur à surveiller ?</p>
+    <textarea class="reponse" rows="2"></textarea>
+  </section>
+</div>
+<script>
+(function(){
+  var KEY='feuille-suivi-douleur-v1', data={};
+  try{ data=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ data={}; }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch(e){ document.getElementById('saveInfo').textContent="Enregistrement impossible sur ce navigateur (navigation privée ?). Je garde cette page ouverte ou j'utilise un autre navigateur."; } }
+  var els=document.querySelectorAll('input, textarea');
+  els.forEach(function(el,i){
+    var k='f'+i;
+    if(el.type==='checkbox'){ el.checked=!!data[k]; el.addEventListener('change',function(){ data[k]=el.checked; save(); }); }
+    else { if(data[k]!=null) el.value=data[k]; el.addEventListener('input',function(){ data[k]=el.value; save(); }); }
+  });
+})();
+</script>
+</body>
+</html>
