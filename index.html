@@ -123,6 +123,7 @@
       <label><input type="checkbox"> J'ajoute des distractions (par exemple, une musique que j'aime bien)</label>
       <label><input type="checkbox"> J'intègre le mouvement au quotidien : mettre mes chaussures, ramasser un objet</label>
       <label><input type="checkbox"> Je décompose le mouvement</label>
+      <label><input type="checkbox" data-k="pieds-nus"> Je marche pieds nus</label>
     </div>
     <p class="cle bordeaux"><strong>Plus je me sens en sécurité dans mon corps, plus je lui fais confiance.</strong></p>
   </section>
@@ -195,8 +196,9 @@
   try{ data=JSON.parse(localStorage.getItem(KEY))||{}; }catch(e){ data={}; }
   function save(){ try{ localStorage.setItem(KEY,JSON.stringify(data)); }catch(e){ document.getElementById('saveInfo').textContent="Enregistrement impossible sur ce navigateur (navigation privée ?). Je garde cette page ouverte ou j'utilise un autre navigateur."; } }
   var els=document.querySelectorAll('input, textarea');
-  els.forEach(function(el,i){
-    var k='f'+i;
+  var c=0;
+  els.forEach(function(el){
+    var k=el.dataset.k ? el.dataset.k : 'f'+(c++);
     if(el.type==='checkbox'){ el.checked=!!data[k]; el.addEventListener('change',function(){ data[k]=el.checked; save(); }); }
     else { if(data[k]!=null) el.value=data[k]; el.addEventListener('input',function(){ data[k]=el.value; save(); }); }
   });
